@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quantum Computer — Interactive 3D Anatomy</title>
+<link rel="stylesheet" href="./style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+  <div id="vignette"></div>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-ring"></div>
+      <div class="loader-title">Cooling down to 10 mK…</div>
+      <div class="loader-sub">Assembling dilution refrigerator</div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header id="brand">
+    <div class="brand-mark"><span></span></div>
+    <div>
+      <h1>Superconducting Quantum Computer</h1>
+      <p>Interactive anatomy · drag to orbit · scroll to zoom · click any part</p>
+    </div>
+  </header>
+
+  <!-- Tour panel -->
+  <aside id="tour" class="panel">
+    <div class="panel-head">
+      <span class="eyebrow">How it works</span>
+      <span id="tour-count" class="muted">1 / 9</span>
+    </div>
+    <h2 id="tour-title">Overview</h2>
+    <div id="tour-body"></div>
+    <div id="tour-dots"></div>
+    <div class="tour-nav">
+      <button id="tour-prev" class="btn ghost">‹ Back</button>
+      <button id="tour-next" class="btn primary">Next ›</button>
+    </div>
+  </aside>
+
+  <!-- Quantum control panel -->
+  <aside id="qpanel" class="panel">
+    <div class="panel-head">
+      <span class="eyebrow">Quantum processor · 3 qubits</span>
+      <button id="qpanel-toggle" class="icon-btn" title="Collapse">–</button>
+    </div>
+    <div id="qpanel-body">
+      <div class="bloch-row" id="bloch-row"></div>
+
+      <div class="section-label">1 · Pick a qubit <span class="muted">(or click a sphere)</span></div>
+      <div class="seg" id="qubit-select">
+        <button data-q="0" class="active">q0</button>
+        <button data-q="1">q1</button>
+        <button data-q="2">q2</button>
+      </div>
+
+      <div class="section-label">2 · Apply gates <span class="muted">(each sends a microwave pulse)</span></div>
+      <div class="gates">
+        <button class="gate" data-g="H" title="Hadamard: creates superposition">H</button>
+        <button class="gate" data-g="X" title="Pauli-X: bit flip (NOT)">X</button>
+        <button class="gate" data-g="Y" title="Pauli-Y">Y</button>
+        <button class="gate" data-g="Z" title="Pauli-Z: phase flip (virtual)">Z</button>
+        <button class="gate" data-g="S" title="S: quarter phase (virtual)">S</button>
+        <button class="gate" data-g="T" title="T: eighth phase (virtual)">T</button>
+        <button class="gate" data-g="SX" title="√X: native IBM pulse">√X</button>
+        <button class="gate cnot" id="btn-cnot" title="CNOT: entangling gate">CNOT</button>
+      </div>
+      <div class="cnot-row">
+        <span class="muted">CNOT control = selected qubit, target:</span>
+        <div class="seg small" id="cnot-target">
+          <button data-q="0">q0</button><button data-q="1" class="active">q1</button><button data-q="2">q2</button>
+        </div>
+      </div>
+
+      <div class="section-label">3 · Measure</div>
+      <div class="actions">
+        <button class="btn" id="btn-measure">Measure q<span id="mq">0</span></button>
+        <button class="btn" id="btn-measure-all">Measure all</button>
+        <button class="btn" id="btn-shots">Run 1024 shots</button>
+        <button class="btn ghost" id="btn-reset">Reset |000⟩</button>
+      </div>
+      <div class="presets">
+        <span class="muted">Presets:</span>
+        <button class="chip-btn" data-preset="super">Superposition</button>
+        <button class="chip-btn" data-preset="bell">Bell pair</button>
+        <button class="chip-btn" data-preset="ghz">GHZ</button>
+      </div>
+
+      <div class="section-label">State vector <span class="muted" id="prob-mode">amplitude² · color = phase</span></div>
+      <div id="probs"></div>
+
+      <div class="section-label">Circuit</div>
+      <canvas id="circuit" width="560" height="120"></canvas>
+    </div>
+  </aside>
+
+  <!-- Toolbar -->
+  <div id="toolbar" class="panel">
+    <div class="tool-group">
+      <span class="tool-label">Shields</span>
+      <div class="seg small" id="shield-mode">
+        <button data-m="open" class="active">Open</button>
+        <button data-m="cutaway">Cutaway</button>
+        <button data-m="sealed">Sealed</button>
+      </div>
+    </div>
+    <div class="tool-group">
+      <span class="tool-label">Explode</span>
+      <input type="range" id="explode" min="1" max="1.9" step="0.01" value="1" />
+    </div>
+    <div class="tool-group toggles">
+      <button class="toggle" id="t-labels">Labels</button>
+      <button class="toggle" id="t-thermal">Thermal + He flow</button>
+      <button class="toggle" id="t-rotate">Auto-rotate</button>
+    </div>
+    <div class="tool-group">
+      <button class="btn small" id="v-overview">Overview</button>
+      <button class="btn small" id="v-chip">Zoom to chip</button>
+    </div>
+  </div>
+
+  <!-- Info card -->
+  <div id="info" class="panel hidden">
+    <button class="icon-btn close" id="info-close">×</button>
+    <span class="eyebrow" id="info-temp"></span>
+    <h3 id="info-title"></h3>
+    <p id="info-body"></p>
+    <button class="btn small" id="info-focus">Focus camera</button>
+  </div>
+
+  <div id="tooltip" class="hidden"></div>
+  <div id="toasts"></div>
+</div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
