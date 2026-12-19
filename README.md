@@ -2,7 +2,9 @@
 
 An interactive, photorealistic 3D model of a superconducting dilution-refrigerator quantum computer built with Three.js — illustrating how it cools down to 10 mK, manipulates qubits with microwave pulses, creates superposition & entanglement, and performs dispersive readout.
 
-**Live demo:** https://0321james.github.io/quantum-computer-3d/
+**Live 3D Demo:** https://0321james.github.io/quantum-computer-3d/  
+**Interactive Web Slides (OpenDesign):** https://0321james.github.io/quantum-computer-3d/slides/  
+**PowerPoint Deck (`.pptx`):** [Quantum-Computer-3D-Slides.pptx](./Quantum-Computer-3D-Slides.pptx)
 
 ## Features
 - **Dilution Refrigerator Anatomy:** All 6 thermal stages (`300 K` → `50 K` → `4 K` → `800 mK` still → `100 mK` cold plate → `10 mK` mixing chamber), pulse-tube cryocooler, He-3/He-4 spiral dilution unit with live He-3 flow visualization, cryogenic attenuators, 4 K HEMT amplifier, 10 mK isolator/TWPA, room-temperature control rack, and 5 nested radiation/magnetic shields (`Open`, `Cutaway`, `Sealed`, plus `Explode`).

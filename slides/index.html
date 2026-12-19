@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Inside a Superconducting Quantum Computer — Presentation Deck</title>
+<link rel="stylesheet" href="./assets/fonts.css" />
+<link rel="stylesheet" href="./assets/base.css" />
+<link rel="stylesheet" id="theme-link" href="./assets/themes/tokyo-night.css" />
+<link rel="stylesheet" href="./assets/animations/animations.css" />
+<link rel="stylesheet" href="./deck.css" />
+</head>
+<body data-themes="tokyo-night,glassmorphism,blueprint,minimal-white" data-theme-base="./assets/themes/">
+<div class="deck">
+
+  <div class="deck-header">
+    <span>Superconducting Quantum Computer · Interactive 3D Anatomy</span>
+    <span class="mono">← → navigate · S presenter · O overview · T theme</span>
+  </div>
+
+  <!-- 1. COVER -->
+  <section class="slide" data-title="Cover">
+    <div class="q-hero-grid">
+      <div>
+        <p class="kicker anim-fade-up" data-anim="fade-up">Hardware &amp; Quantum Physics Deep Dive</p>
+        <h1 class="h1 anim-fade-up" data-anim="fade-up">Inside a <span class="gradient-text">Superconducting</span><br>Quantum Computer</h1>
+        <p class="lede mt-m">From 300 K microwave electronics down to a 10 millikelvin silicon chip — how dilution refrigerators, transmon qubits, entanglement, and dispersive readout work together.</p>
+        <div class="row wrap mt-l" style="gap:12px">
+          <span class="pill pill-accent">10 mK Mixing Chamber</span>
+          <span class="pill">5 GHz Microwave Control</span>
+          <span class="pill">3-Qubit Xmon Processor</span>
+          <span class="pill">Live 3D Companion</span>
+        </div>
+      </div>
+      <div class="q-svg-card">
+        <svg viewBox="0 0 380 430" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Dilution refrigerator schematic">
+          <!-- Vertical support rods -->
+          <line x1="95" y1="36" x2="122" y2="318" stroke="var(--text-3)" stroke-width="2" stroke-dasharray="4 4"/>
+          <line x1="285" y1="36" x2="258" y2="318" stroke="var(--text-3)" stroke-width="2" stroke-dasharray="4 4"/>
+          <line x1="190" y1="24" x2="190" y2="318" stroke="var(--accent-3)" stroke-width="3" opacity="0.55"/>
+          <!-- Coax S-bend lines -->
+          <path d="M126 42 C110 72, 134 90, 128 118 C118 148, 144 166, 138 192 C130 220, 152 238, 148 260 C142 284, 158 298, 156 320 C156 342, 168 355, 174 366" stroke="var(--accent)" stroke-width="2.2" fill="none"/>
+          <path d="M254 42 C270 72, 246 90, 252 118 C262 148, 236 166, 242 192 C250 220, 228 238, 232 260 C238 284, 222 298, 224 320 C224 342, 212 355, 206 366" stroke="var(--accent-2)" stroke-width="2.2" fill="none"/>
+          <!-- 6 Cryogenic Plates -->
+          <rect x="44" y="28" width="292" height="16" rx="5" fill="var(--text-2)" opacity="0.85"/>
+          <text x="344" y="40" fill="var(--bad)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">300 K</text>
+
+          <rect x="64" y="96" width="252" height="14" rx="4" fill="var(--warn)" opacity="0.9"/>
+          <text x="324" y="107" fill="var(--warn)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">50 K</text>
+
+          <rect x="82" y="160" width="216" height="14" rx="4" fill="var(--warn)" opacity="0.85"/>
+          <text x="306" y="171" fill="var(--warn)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4 K</text>
+
+          <rect x="98" y="218" width="184" height="13" rx="4" fill="var(--accent-3)" opacity="0.85"/>
+          <text x="290" y="229" fill="var(--accent-3)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">800 mK</text>
+
+          <rect x="112" y="268" width="156" height="13" rx="4" fill="var(--accent)" opacity="0.85"/>
+          <text x="276" y="279" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">100 mK</text>
+
+          <rect x="124" y="314" width="132" height="14" rx="4" fill="var(--accent-2)" opacity="0.95"/>
+          <text x="264" y="325" fill="var(--accent-2)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">10 mK</text>
+
+          <!-- QPU Package -->
+          <rect x="164" y="356" width="52" height="32" rx="6" fill="var(--surface-2)" stroke="var(--warn)" stroke-width="2.5"/>
+          <rect x="176" y="364" width="28" height="16" rx="2" fill="var(--accent)" opacity="0.85"/>
+          <text x="190" y="408" text-anchor="middle" fill="var(--text-1)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">QPU · 3 Transmon Qubits</text>
+        </svg>
+      </div>
+    </div>
+    <div class="deck-footer">
+      <span class="mono">0321james.github.io/quantum-computer-3d</span>
+      <span class="slide-number" data-current="1" data-total="10"></span>
+    </div>
+    <aside class="notes">
+      Welcome everyone. Today we are going inside a superconducting quantum computer — the same architecture used by IBM, Google, and Rigetti. We also have a live interactive 3D model running at 0321james.github.io/quantum-computer-3d that mirrors every single layer we’ll cover in these slides.
+    </aside>
+  </section>
+
+  <!-- 2. WHY THE GOLDEN CHANDELIER -->
+  <section class="slide" data-title="Why 10 Millikelvin?">
+    <p class="kicker">01 · The Thermal Noise Problem</p>
+    <h2 class="h2">Why does a quantum computer look like a <span class="gradient-text">golden chandelier</span>?</h2>
+    <div class="grid g3 mt-l anim-stagger-list">
+      <div class="card card-accent">
+        <div class="q-stat-med" style="color:var(--accent)">~5 GHz</div>
+        <h4 class="mt-s">Single-Photon Qubit Energy</h4>
+        <p class="dim">A superconducting qubit flips between |0⟩ and |1⟩ using a single ~5 GHz microwave photon — equivalent to a thermal energy of just ~240 mK.</p>
+      </div>
+      <div class="card card-accent" style="border-top-color:var(--bad)">
+        <div class="q-stat-med" style="color:var(--bad)">1,000×</div>
+        <h4 class="mt-s">Too Hot at Room Temp</h4>
+        <p class="dim">At 300 K (27 °C), ambient thermal fluctuations (~6 THz) drown out the qubit transition and destroy quantum coherence in femtoseconds.</p>
+      </div>
+      <div class="card card-accent" style="border-top-color:var(--accent-2)">
+        <div class="q-stat-med" style="color:var(--accent-2)">10 mK</div>
+        <h4 class="mt-s">270× Colder Than Space</h4>
+        <p class="dim">Cooling to 0.01 K freezes out thermal excitations so qubits initialize cleanly into |0⟩ and stay superconducting with zero resistance.</p>
+      </div>
+    </div>
+    <div class="card card-soft mt-l" style="padding:18px 24px">
+      <p style="margin:0;font-size:16px"><b>Core insight:</b> The iconic gold "chandelier" isn’t the processor — it is a <b>dilution refrigerator</b> whose entire job is to isolate and cool a fingernail-sized silicon die hanging at the very bottom.</p>
+    </div>
+    <div class="deck-footer">
+      <span class="mono">Thermal budget: k_B T ≪ ℏω_q</span>
+      <span class="slide-number" data-current="2" data-total="10"></span>
+    </div>
+    <aside class="notes">
+      People always assume the whole golden structure is the quantum computer. In reality, 99.9% of the volume is extreme refrigeration and thermal isolation. Compare the energy scales: a 5 GHz microwave photon corresponds to about 240 millikelvin. Room temperature is 300 kelvin — over a thousand times hotter. Cooling to 10 millikelvin makes the chip 270 times colder than deep space (2.7 K).
+    </aside>
+  </section>
+
+  <!-- 3. 6-STAGE CRYOGENIC CASCADE -->
+  <section class="slide" data-title="6-Stage Temperature Cascade">
+    <p class="kicker">02 · Anatomy of the Cryostat</p>
+    <h2 class="h2">Six Thermal Stages: From 300 K to 10 mK</h2>
+    <div class="card mt-m" style="padding:14px 20px">
+      <table class="q-table">
+        <thead>
+          <tr>
+            <th>Stage</th>
+            <th>Temperature</th>
+            <th>Cooling Mechanism</th>
+            <th>Key Hardware Mounted Here</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Top Vacuum Flange</b></td>
+            <td><span class="temp-chip temp-warm">300 K</span></td>
+            <td>Room temperature</td>
+            <td class="dim">Stainless vacuum seal, hermetic SMA feedthroughs, pumping ports</td>
+          </tr>
+          <tr>
+            <td><b>50 K Plate</b></td>
+            <td><span class="temp-chip temp-mid">50 K</span></td>
+            <td>Pulse-tube stage 1</td>
+            <td class="dim">Gold-plated OFHC copper, infrared radiation shield anchor</td>
+          </tr>
+          <tr>
+            <td><b>4 K Plate</b></td>
+            <td><span class="temp-chip temp-mid">4 K</span></td>
+            <td>Pulse-tube stage 2</td>
+            <td class="dim">Ultra-low-noise HEMT amplifier (+40 dB), 20 dB attenuators</td>
+          </tr>
+          <tr>
+            <td><b>Still Plate</b></td>
+            <td><span class="temp-chip temp-cold">800 mK</span></td>
+            <td>He-3 evaporation</td>
+            <td class="dim">Heated (~10 mW) still pot driving He-3 circulation loop</td>
+          </tr>
+          <tr>
+            <td><b>Cold Plate</b></td>
+            <td><span class="temp-chip temp-cold">100 mK</span></td>
+            <td>Heat exchangers</td>
+            <td class="dim">Sintered-silver continuous &amp; step heat exchangers, 10 dB attenuators</td>
+          </tr>
+          <tr>
+            <td><b>Mixing Chamber (MXC)</b></td>
+            <td><span class="temp-chip temp-mxc">10 mK</span></td>
+            <td>He-3/He-4 dilution</td>
+            <td class="dim">Mixing pot, cryogenic isolators, TWPA, QPU package &amp; silicon chip</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="deck-footer">
+      <span class="mono">Gold-plated OFHC copper maximizes thermal conductivity &amp; resists oxidation</span>
+      <span class="slide-number" data-current="3" data-total="10"></span>
+    </div>
+    <aside class="notes">
+      Heat cannot be dropped straight from 300 K to 10 mK in one leap — cooling power shrinks exponentially as temperature drops (watts at 4 K down to microwatts at 10 mK). So the cryostat steps heat down across six gold-plated oxygen-free copper plates, intercepting thermal radiation and cable conduction at every stage.
+    </aside>
+  </section>
+
+  <!-- 4. NESTED SHIELDS -->
+  <section class="slide" data-title="Five Nested Shields">
+    <p class="kicker">03 · Vacuum, Infrared &amp; Magnetic Isolation</p>
+    <h2 class="h2">During operation, you never see the gold.</h2>
+    <p class="lede">Five concentric cylindrical cans turn the cryostat into a high-vacuum thermos flask wrapped around a magnetic vault.</p>
+    <div class="q-shield-stack mt-m anim-stagger-list">
+      <div class="q-shield-row">
+        <span class="t" style="color:var(--bad)">300 K · OVC</span>
+        <span><b>Outer Vacuum Chamber</b> — evacuated to &lt;10⁻⁶ mbar to eliminate air convection</span>
+        <span class="m">Aluminum vessel</span>
+      </div>
+      <div class="q-shield-row">
+        <span class="t" style="color:var(--warn)">50 K Can</span>
+        <span><b>50 K Radiation Shield</b> — blocks &gt;99.9% of room-temperature blackbody IR</span>
+        <span class="m">Polished Al</span>
+      </div>
+      <div class="q-shield-row">
+        <span class="t" style="color:var(--warn)">4 K Can</span>
+        <span><b>4 K Thermal Shield</b> — isolates sub-kelvin dilution unit from 50 K photons</span>
+        <span class="m">OFHC Copper</span>
+      </div>
+      <div class="q-shield-row">
+        <span class="t" style="color:var(--accent-3)">800 mK Can</span>
+        <span><b>Still Radiation Baffle</b> — stops stray IR photons from breaking Cooper pairs</span>
+        <span class="m">Gold-plated Cu</span>
+      </div>
+      <div class="q-shield-row" style="border-color:var(--accent-2)">
+        <span class="t" style="color:var(--accent-2)">10 mK Vault</span>
+        <span><b>Cryoperm / Mu-Metal Shield</b> — diverts Earth’s magnetic field &amp; lab EMI away from SQUIDs</span>
+        <span class="m">High-μ Ni-Fe alloy</span>
+      </div>
+    </div>
+    <div class="deck-footer">
+      <span class="mono">Try Shields → Cutaway / Sealed in the live 3D model</span>
+      <span class="slide-number" data-current="4" data-total="10"></span>
+    </div>
+    <aside class="notes">
+      When a quantum computer is actually running, it looks like a plain white or brushed-aluminum cylinder. Inside are four nested thermal cans plus a dark high-permeability mu-metal magnetic shield directly surrounding the QPU. Even Earth's weak magnetic field would inject flux noise into the qubits' SQUID loops and scramble their phase.
+    </aside>
+  </section>
+
+  <!-- 5. HOW COOLING WORKS -->
+  <section class="slide" data-title="How 10 mK Cooling Works">
+    <p class="kicker">04 · Cryogenics Engine</p>
+    <h2 class="h2">Two Cooling Regimes: Pulse-Tube + Dilution</h2>
+    <div class="grid g2 mt-l" style="align-items:stretch">
+      <div class="card card-accent" style="border-top-color:var(--warn)">
+        <span class="pill">Stage A · 300 K → 50 K → 4 K</span>
+        <h3 class="mt-m">Two-Stage Pulse-Tube Cryocooler</h3>
+        <ul class="q-list mt-m">
+          <li><span class="q-bullet-dot" style="background:var(--warn)"></span><span><b>Closed-cycle He-4 gas:</b> External rotary compressor oscillates pressurized helium gas through regenerators.</span></li>
+          <li><span class="q-bullet-dot" style="background:var(--warn)"></span><span><b>No cold moving parts:</b> Dramatically cuts mechanical vibration compared to piston coolers.</span></li>
+          <li><span class="q-bullet-dot" style="background:var(--warn)"></span><span><b>Copper thermal braids:</b> Flexible braided straps carry watts of heat from the 50 K and 4 K plates without transmitting vibration.</span></li>
+        </ul>
+      </div>
+      <div class="card card-accent" style="border-top-color:var(--accent-3)">
+        <span class="pill pill-accent">Stage B · 4 K → 800 mK → 10 mK</span>
+        <h3 class="mt-m">He-3 / He-4 Dilution Unit</h3>
+        <ul class="q-list mt-m">
+          <li><span class="q-bullet-dot" style="background:var(--accent-3)"></span><span><b>Phase separation below 0.87 K:</b> Liquid He-3 / He-4 splits into a He-3-rich phase floating on a superfluid He-4 dilute phase.</span></li>
+          <li><span class="q-bullet-dot" style="background:var(--accent-3)"></span><span><b>Endothermic mixing:</b> Pulling He-3 across the phase boundary absorbs heat continuously — like evaporation that works even at 0.01 K!</span></li>
+          <li><span class="q-bullet-dot" style="background:var(--accent-3)"></span><span><b>Spiral heat exchangers:</b> Outgoing cold dilute He-3 pre-cools incoming concentrated He-3 on its way to the mixing chamber.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="deck-footer">
+      <span class="mono">Toggle "Thermal + He flow" in the 3D app to watch He-3 circulate</span>
+      <span class="slide-number" data-current="5" data-total="10"></span>
+    </div>
+    <aside class="notes">
+      Ordinary liquid helium evaporation stalls around 1 kelvin because vapor pressure drops to zero. To reach 10 millikelvin continuously, dilution refrigerators exploit a quantum fluid quirk: below 870 mK, a mixture of rare helium-3 and common helium-4 separates into two liquid phases. Pumping He-3 out of the still pulls fresh He-3 across the boundary in the mixing chamber, absorbing heat continuously.
+    </aside>
+  </section>
+
+  <!-- 6. MICROWAVE CONTROL & ATTENUATION -->
+  <section class="slide" data-title="Microwave Control & Attenuation">
+    <p class="kicker">05 · Room-Temp Electronics to Millikelvin Signals</p>
+    <h2 class="h2">Sculpted 5 GHz Pulses &amp; 60 dB Noise Filtering</h2>
+    <p class="lede">Qubits are controlled by nanosecond microwave pulses — but the same coax cables also conduct room-temperature thermal photons.</p>
+    <div class="q-pipe mt-l anim-stagger-list">
+      <div class="q-pipe-node is-hi">
+        <span class="step-k">300 K · Rack</span>
+        <h4>AWG + FPGA</h4>
+        <p>Synthesizes phase-locked 4–6 GHz Gaussian/DRAG pulses with sub-nanosecond precision.</p>
+      </div>
+      <div class="q-pipe-node">
+        <span class="step-k">300 K → 4 K</span>
+        <h4>20 dB Attenuator</h4>
+        <p>Blue flex harness enters hermetic SMA bulkheads; CuNi coax carries signals down.</p>
+      </div>
+      <div class="q-pipe-node">
+        <span class="step-k">800 mK · Still</span>
+        <h4>10–20 dB Attenuator</h4>
+        <p>S-bends absorb thermal contraction during cool-down without snapping solder joints.</p>
+      </div>
+      <div class="q-pipe-node">
+        <span class="step-k">10 mK · MXC</span>
+        <h4>20 dB Attenuator</h4>
+        <p>Total 60 dB attenuation throws away 99.9999% of power so blackbody noise is silenced.</p>
+      </div>
+      <div class="q-pipe-node is-hi" style="border-color:var(--accent-2)">
+        <span class="step-k">10 mK · Chip</span>
+        <h4>Transmon Drive</h4>
+        <p>Clean single-photon microwave envelope rotates the qubit state on the Bloch sphere.</p>
+      </div>
+    </div>
+    <div class="deck-footer">
+      <span class="mono">60 dB = 1,000,000× power reduction → thermal noise floor drops below 10⁻³ photons</span>
+      <span class="slide-number" data-current="6" data-total="10"></span>
+    </div>
+    <aside class="notes">
+      Why deliberately throw away 99.9999% of the signal power you just generated? Because thermal radiation from the 300 K electronics travels straight down the coax cable. By starting with a strong room-temperature pulse and placing thermalized attenuators at 4 K, still, cold plate, and 10 mK, both the signal and the warm noise drop by a million times — leaving a crisp pulse riding on a whisper-quiet 10 mK noise floor.
+    </aside>
+  </section>
+
+  <!-- 7. INSIDE THE 10 MK QUANTUM PROCESSOR (REAL 3D RENDER) -->
+  <section class="slide" data-title="10 mK Quantum Processor">
+    <p class="kicker">06 · Close-Up at the Bottom of the Fridge</p>
+    <h2 class="h2">Inside the 10 mK Quantum Processor (QPU)</h2>
+    <div class="q-split-wide mt-m">
+      <div class="q-frame">
+        <img src="./img/chip-bell.png" alt="Close-up 3D render of the 10 mK 3-qubit superconducting transmon chip with floating Bloch spheres and entanglement arc" />
+      </div>
+      <div class="stack">
+        <div class="card" style="padding:18px 22px">
+          <h4>Copper Package &amp; ENIG Interposer PCB</h4>
+          <p class="dim" style="margin:0;font-size:15px">Gold-plated copper cavity with 12 edge-launch SMA ports routes 50 Ω coplanar waveguides and via fences up to the chip pocket.</p>
+        </div>
+        <div class="card" style="padding:18px 22px">
+          <h4>Al / Nb Superconducting Film on Silicon</h4>
+          <p class="dim" style="margin:0;font-size:15px">Microscopic silver wirebonds bridge PCB traces to the 22 mm high-resistivity silicon die. Below ~1.2 K, aluminum carries current with zero resistance.</p>
+        </div>
+        <div class="card card-accent" style="padding:18px 22px">
+          <h4>Xmon Transmon Qubits + Josephson Junctions</h4>
+          <p class="dim" style="margin:0;font-size:15px">Cross-shaped capacitor islands meet nanometer Al/AlOx/Al SQUID junctions — creating uneven energy levels so microwaves selectively drive <b>|0⟩ ↔ |1⟩</b>.</p>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer">
+      <span class="mono">Live screenshot from our 3D model · Click "Zoom to chip" to inspect</span>
+      <span class="slide-number" data-current="7" data-total="10"></span>
+    </div>
+    <aside class="notes">
+      Here is an actual close-up from our 3D model with the copper lid lifted off. Look at the three cross-shaped transmon qubits Q0, Q1, and Q2 etched into the superconducting film, the microscopic wirebonds jumping onto the gold ENIG PCB, the meandering readout resonators below each cross, and the floating holographic Bloch spheres showing live quantum states.
+    </aside>
+  </section>
+
+  <!-- 8. QUBITS, SUPERPOSITION & GATES -->
+  <section class="slide" data-title="Superposition & Gates">
+    <p class="kicker">07 · Single-Qubit Control</p>
+    <h2 class="h2">The Bloch Sphere &amp; Quantum Logic Gates</h2>
+    <div class="q-split-wide mt-m">
+      <div class="q-svg-card">
+        <svg viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Bloch sphere diagram">
+          <circle cx="180" cy="160" r="112" stroke="var(--border-strong)" stroke-width="2" fill="var(--surface-2)" fill-opacity="0.45"/>
+          <ellipse cx="180" cy="160" rx="112" ry="34" stroke="var(--accent-3)" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.75"/>
+          <ellipse cx="180" cy="160" rx="44" ry="112" stroke="var(--text-3)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.5"/>
+          <!-- Axes -->
+          <line x1="180" y1="30" x2="180" y2="290" stroke="var(--text-2)" stroke-width="1.5"/>
+          <line x1="56" y1="160" x2="304" y2="160" stroke="var(--text-3)" stroke-width="1.2"/>
+          <line x1="120" y1="205" x2="240" y2="115" stroke="var(--text-3)" stroke-width="1.2"/>
+          <!-- Labels -->
+          <text x="180" y="22" text-anchor="middle" fill="var(--text-1)" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">|0⟩</text>
+          <text x="180" y="310" text-anchor="middle" fill="var(--text-1)" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">|1⟩</text>
+          <text x="314" y="164" fill="var(--text-3)" font-family="JetBrains Mono, monospace" font-size="13">Y</text>
+          <text x="108" y="216" fill="var(--text-3)" font-family="JetBrains Mono, monospace" font-size="13">X (|+⟩)</text>
+          <!-- State vector -->
+          <line x1="180" y1="160" x2="246" y2="98" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="246" cy="98" r="7" fill="var(--accent)"/>
+          <circle cx="180" cy="160" r="3.5" fill="var(--text-1)"/>
+          <!-- Arc theta -->
+          <path d="M180 116 A44 44 0 0 1 212 128" stroke="var(--warn)" stroke-width="2" fill="none"/>
+          <text x="200" y="112" fill="var(--warn)" font-family="JetBrains Mono, monospace" font-size="13">θ</text>
+          <text x="258" y="92" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">|ψ⟩ = α|0⟩ + β|1⟩</text>
+        </svg>
+      </div>
+      <div>
+        <p class="lede" style="font-size:18px">A qubit’s state is a unit vector on the <b>Bloch sphere</b>: north pole is |0⟩, south pole is |1⟩, and the equator holds equal superpositions distinguished by quantum <b>phase</b>.</p>
+        <div class="q-gate-grid mt-m">
+          <div class="q-gate-box">
+            <div class="sym">H</div>
+            <div class="desc"><b>Hadamard</b> — tips |0⟩ onto the equator (50/50 superposition)</div>
+          </div>
+          <div class="q-gate-box">
+            <div class="sym">X / √X</div>
+            <div class="desc"><b>Physical microwave pulse</b> — rotates 180° / 90° around X</div>
+          </div>
+          <div class="q-gate-box">
+            <div class="sym">Y</div>
+            <div class="desc"><b>90°-shifted pulse</b> — rotates 180° around the Y axis</div>
+          </div>
+          <div class="q-gate-box is-virt">
+            <div class="sym">Z</div>
+            <div class="desc"><b>Virtual-Z (180°)</b> — zero-duration software phase shift!</div>
+          </div>
+          <div class="q-gate-box is-virt">
+            <div class="sym">S / T</div>
+            <div class="desc"><b>Virtual phase</b> — 90° / 45° frame shifts with zero pulse error</div>
+          </div>
+          <div class="q-gate-box is-ent">
+            <div class="sym">CNOT</div>
+            <div class="desc"><b>Entangling gate</b> — flips target iff control is |1⟩</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer">
+      <span class="mono">Phase matters: constructive &amp; destructive interference powers quantum algorithms</span>
+      <span class="slide-number" data-current="8" data-total="10"></span>
+    </div>
+    <aside class="notes">
+      On real superconducting processors, X, Y, and square-root-of-X are physical 5 GHz microwave pulses shaped by the AWG. Cleverly, Z, S, and T gates don't need any microwave pulse at all — the control rack simply shifts the reference phase of all subsequent pulses in software, making Z-rotations instantaneous and error-free!
+    </aside>
+  </section>
+
+  <!-- 9. ENTANGLEMENT -->
+  <section class="slide" data-title="Entanglement Across the Bus">
+    <p class="kicker">08 · Multi-Qubit Correlation</p>
+    <h2 class="h2">Entanglement: Bell Pairs &amp; GHZ States</h2>
+    <div class="grid g2 mt-l" style="align-items:stretch">
+      <div class="card card-accent" style="border-top-color:var(--warn)">
+        <span class="pill">2-Qubit Entanglement</span>
+        <h3 class="mt-s">Bell Pair · <span class="mono" style="color:var(--accent)">(|00⟩ + |11⟩) / √2</span></h3>
+        <p class="dim">Apply <b>H</b> to q0, then a cross-resonance <b>CNOT(q0 → q1)</b> across the meandering coupling bus.</p>
+        <ul class="q-list mt-m">
+          <li><span class="q-bullet-dot" style="background:var(--warn)"></span><span><b>Shrunken Bloch vectors:</b> Neither q0 nor q1 has a definite individual state — both reduced Bloch arrows shrink to the center!</span></li>
+          <li><span class="q-bullet-dot" style="background:var(--warn)"></span><span><b>Perfect correlation:</b> Measuring q0 collapses both qubits simultaneously to either <b>|00⟩</b> (50%) or <b>|11⟩</b> (50%) — never |01⟩ or |10⟩.</span></li>
+        </ul>
+      </div>
+      <div class="card card-accent" style="border-top-color:var(--accent-2)">
+        <span class="pill pill-accent">3-Qubit Entanglement</span>
+        <h3 class="mt-s">GHZ State · <span class="mono" style="color:var(--accent-2)">(|000⟩ + |111⟩) / √2</span></h3>
+        <p class="dim">Chain a second <b>CNOT(q1 → q2)</b> to lock all three transmon qubits into one indivisible wavefunction.</p>
+        <ul class="q-list mt-m">
+          <li><span class="q-bullet-dot" style="background:var(--accent-2)"></span><span><b>Exponential state space:</b> 3 qubits hold 2³ = 8 complex amplitudes; 300 qubits exceed the number of atoms in the observable universe.</span></li>
+          <li><span class="q-bullet-dot" style="background:var(--accent-2)"></span><span><b>Live visualization:</b> In the 3D app, click <b>Bell pair</b> or <b>GHZ</b> to watch glowing entanglement arcs link Q0, Q1, and Q2.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="deck-footer">
+      <span class="mono">Circuit: q0 ─[H]─●───  |  q1 ─────⊕─●─  |  q2 ───────⊕─</span>
+      <span class="slide-number" data-current="9" data-total="10"></span>
+    </div>
+    <aside class="notes">
+      Superposition alone isn't enough for quantum advantage — entanglement is what couples qubits into an exponentially large joint state space. Notice one of the coolest physics details we modeled in our 3D app: when you create a Bell pair, the individual Bloch arrows of q0 and q1 shrink all the way to zero length, because all the information now lives strictly in the correlation between them.
+    </aside>
+  </section>
+
+  <!-- 10. DISPERSIVE READOUT & LIVE CTA -->
+  <section class="slide" data-title="Readout & Live Demo">
+    <p class="kicker">09 · Dispersive Readout &amp; Hands-On Demo</p>
+    <h2 class="h2">Reading a Single Microwave Photon</h2>
+    <div class="q-pipe mt-m">
+      <div class="q-pipe-node">
+        <span class="step-k">1 · Probe</span>
+        <h4>7 GHz Tone</h4>
+        <p>Weak readout tone travels down the grey input coax to the feedline.</p>
+      </div>
+      <div class="q-pipe-node is-hi">
+        <span class="step-k">2 · Chip (10 mK)</span>
+        <h4>Phase Shift</h4>
+        <p>Each qubit slightly shifts its meandering resonator frequency (|0⟩ vs |1⟩).</p>
+      </div>
+      <div class="q-pipe-node">
+        <span class="step-k">3 · 10 mK</span>
+        <h4>Isolator + TWPA</h4>
+        <p>One-way ferrite isolator blocks back-noise; TWPA adds quantum-limited gain.</p>
+      </div>
+      <div class="q-pipe-node is-hi" style="border-color:var(--warn)">
+        <span class="step-k">4 · 4 K Stage</span>
+        <h4>HEMT (+40 dB)</h4>
+        <p>Boosts the faint single-photon echo by 10,000× before exiting the fridge.</p>
+      </div>
+      <div class="q-pipe-node">
+        <span class="step-k">5 · 300 K Rack</span>
+        <h4>Digitizer</h4>
+        <p>Demodulates I/Q phase, classifies 0 or 1, and accumulates 1,024 shots.</p>
+      </div>
+    </div>
+    <div class="card card-soft mt-l" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:24px 30px">
+      <div>
+        <p class="eyebrow" style="margin:0 0 4px">Explore the Interactive 3D Quantum Computer</p>
+        <h3 style="margin:0">Orbit the cryostat, fire microwave gates &amp; collapse wavefunctions live</h3>
+        <p class="dim mono" style="margin:6px 0 0;font-size:14px">https://0321james.github.io/quantum-computer-3d/</p>
+      </div>
+      <div class="row" style="gap:12px">
+        <a class="q-cta-btn" href="../index.html">Launch 3D Model →</a>
+        <a class="q-cta-ghost" href="https://github.com/0321james/quantum-computer-3d" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </div>
+    <div class="deck-footer">
+      <span class="mono">Press S for Presenter View · O for Slide Grid · T to Switch Theme</span>
+      <span class="slide-number" data-current="10" data-total="10"></span>
+    </div>
+    <aside class="notes">
+      To read out the final answer without frying the qubits, we bounce a gentle 7 GHz tone past each qubit's quarter-wave resonator. Depending on whether the qubit is 0 or 1, the echo picks up a tiny phase shift. That whisper-quiet signal passes through a 10 mK isolator and parametric amplifier, gets boosted 10,000 times by the 4 K HEMT amplifier, and returns to the room-temperature digitizer. Now let's jump right into the live 3D model and run a Bell pair and 1,024 measurement shots!
+    </aside>
+  </section>
+
+</div>
+<script src="./assets/runtime.js"></script>
+</body>
+</html>
